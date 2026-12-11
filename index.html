@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <meta name="description" content="SLT GEAR ONE Network Audio distributes stereo audio from a Windows transmitter to Windows receivers across a local network, with individual speaker profiles and a browser-based phone monitor.">
+  <title>SLT GEAR ONE | Network Audio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/slt-gear-one-mark.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d12;
+      --panel: #101922;
+      --panel-2: #14212b;
+      --panel-3: #1c2b36;
+      --line: rgba(166, 190, 205, .17);
+      --text: #f2f6f8;
+      --muted: #a4b3bd;
+      --soft: #71818c;
+      --orange: #ff821c;
+      --orange-2: #ff9a3d;
+      --cyan: #41d5e5;
+      --green: #93d66b;
+      --max: 1180px;
+      --radius: 20px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 78% 5%, rgba(255, 130, 28, .11), transparent 32rem),
+        radial-gradient(ellipse at 4% 38%, rgba(48, 176, 195, .07), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; gap: 10px; align-items: center; color: var(--orange-2); text-transform: uppercase; letter-spacing: .17em; font-size: .72rem; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--orange); border-radius: 99px; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(8, 13, 18, .84); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: .11em; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,130,28,.65); border-radius: 11px; color: var(--orange); background: linear-gradient(145deg, rgba(255,130,28,.16), rgba(255,130,28,.025)); }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-name { font-size: .9rem; line-height: 1.1; }
+    .brand-name small { display: block; font-size: .58rem; letter-spacing: .21em; color: var(--soft); margin-top: 4px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: .84rem; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { color: #101010 !important; background: var(--orange); border-radius: 999px; padding: 10px 17px; font-weight: 800; box-shadow: 0 8px 24px rgba(255,130,28,.18); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--panel); color: white; border-radius: 10px; padding: 8px 11px; }
+    .hero { padding: 78px 0 74px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 52px; align-items: center; }
+    h1 { margin: 18px 0 19px; max-width: 620px; font-size: clamp(2.8rem, 5.8vw, 5.2rem); letter-spacing: -.065em; line-height: .99; font-weight: 850; }
+    h1 span { color: var(--orange); }
+    .hero-copy { max-width: 525px; color: var(--muted); font-size: 1.04rem; }
+    .hero-copy strong { color: var(--text); font-weight: 650; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border-radius: 999px; font-size: .87rem; font-weight: 800; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: #111; box-shadow: 0 12px 30px rgba(255,130,28,.18); }
+    .btn-primary:hover { background: #ff963e; }
+    .btn-quiet { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--text); }
+    .btn-quiet:hover { border-color: rgba(255,130,28,.65); }
+    .hero-notes { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 27px; color: var(--soft); font-size: .76rem; }
+    .hero-notes span { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(147,214,107,.8); }
+    .visual-shell { position: relative; padding: 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 23px; background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.015)); box-shadow: 0 28px 90px rgba(0,0,0,.5), 0 0 70px rgba(255,130,28,.09); }
+    .visual-shell::before { content: ""; position: absolute; inset: 16% -17% -12% 20%; border-radius: 50%; background: rgba(255,130,28,.11); filter: blur(65px); z-index: -1; }
+    .window-bar { display: flex; align-items: center; gap: 6px; padding: 2px 5px 11px; color: var(--soft); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; }
+    .window-bar i { width: 7px; height: 7px; background: #43525d; border-radius: 50%; }
+    .window-bar span { margin-left: auto; }
+    .hero-shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); }
+    .shot-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 5px 1px; color: var(--muted); font-size: .72rem; }
+    .shot-label strong { color: white; }
+    .shot-label em { color: var(--green); font-style: normal; }
+    .signal-line { height: 1px; background: linear-gradient(90deg, transparent, var(--orange), var(--cyan), transparent); opacity: .6; }
+    .stats-band { border-block: 1px solid var(--line); background: rgba(15, 23, 30, .8); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 25px 24px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; color: white; font-size: 1.35rem; letter-spacing: -.03em; }
+    .stat small { display: block; margin-top: 2px; color: var(--soft); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+    section { scroll-margin-top: 86px; }
+    .section { padding: 94px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 37px; }
+    h2 { max-width: 700px; margin: 12px 0 0; font-size: clamp(2rem, 4vw, 3.45rem); line-height: 1.05; letter-spacing: -.055em; }
+    .section-head p { max-width: 380px; margin: 0; color: var(--muted); font-size: .94rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .feature { min-height: 225px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(155deg, rgba(21,33,43,.95), rgba(12,19,26,.95)); }
+    .feature-icon { width: 43px; height: 43px; display: grid; place-items: center; color: var(--orange); border: 1px solid rgba(255,130,28,.28); border-radius: 13px; background: rgba(255,130,28,.08); }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature h3 { margin: 20px 0 8px; font-size: 1.1rem; letter-spacing: -.02em; }
+    .feature p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .screens { padding-top: 22px; }
+    .screen-row { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 50px; margin-top: 54px; }
+    .screen-row.reverse { grid-template-columns: .85fr 1.15fr; }
+    .screen-row.reverse .screen-visual { order: 2; }
+    .screen-visual { padding: 10px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.012)); box-shadow: 0 18px 60px rgba(0,0,0,.25); }
+    .screen-visual img { display: block; width: 100%; height: auto; border-radius: 11px; }
+    .phone-visual { max-width: 420px; margin-inline: auto; }
+    .screen-text h3 { margin: 12px 0; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.045em; line-height: 1.08; }
+    .screen-text p { color: var(--muted); }
+    .check-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; color: #d9e2e7; font-size: .9rem; }
+    .check-list li::before { content: "✓"; flex: 0 0 20px; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: rgba(147,214,107,.13); color: var(--green); font-size: .72rem; font-weight: 900; }
+    .flow { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; counter-reset: step; }
+    .flow-step { position: relative; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .flow-step::before { counter-increment: step; content: "0" counter(step); color: var(--orange); font-size: .78rem; font-weight: 900; letter-spacing: .15em; }
+    .flow-step h3 { margin: 13px 0 7px; font-size: 1.12rem; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .sync-panel { display: grid; grid-template-columns: 1.03fr .97fr; overflow: hidden; border: 1px solid rgba(255,130,28,.28); border-radius: 24px; background: linear-gradient(125deg, rgba(255,130,28,.1), rgba(18,28,37,.93) 43%); }
+    .sync-copy { padding: 38px; }
+    .sync-copy h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+    .sync-copy p { color: var(--muted); }
+    .sync-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 34px; align-content: center; background: rgba(5,10,14,.28); border-left: 1px solid var(--line); }
+    .sync-value { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: rgba(8,13,18,.55); }
+    .sync-value b { display: block; color: var(--orange-2); font-size: 1.45rem; }
+    .sync-value span { color: var(--soft); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+    .notice { margin-top: 18px; padding: 18px 20px; border-left: 3px solid var(--cyan); border-radius: 0 12px 12px 0; background: rgba(65,213,229,.055); color: #c0cdd4; font-size: .85rem; }
+    .download { padding: 44px; border: 1px solid var(--line); border-radius: 25px; background: radial-gradient(circle at 85% 15%, rgba(255,130,28,.14), transparent 20rem), var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 34px; }
+    .download h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+    .download p { max-width: 650px; color: var(--muted); margin: 12px 0 0; }
+    .pdf-mark { width: 66px; height: 76px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid rgba(255,130,28,.45); border-radius: 15px; background: rgba(255,130,28,.09); color: var(--orange); font-weight: 950; letter-spacing: .05em; }
+    .download-left { display: flex; align-items: flex-start; gap: 20px; }
+    .download-action { flex: 0 0 auto; }
+    .faq { max-width: 850px; margin-inline: auto; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .faq summary { cursor: pointer; font-weight: 750; list-style: none; display: flex; justify-content: space-between; gap: 18px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--orange); font-size: 1.3rem; line-height: 1; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin: 12px 36px 0 0; color: var(--muted); font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--soft); font-size: .78rem; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-row strong { color: white; letter-spacing: .1em; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--orange); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-copy { max-width: 680px; }
+      .visual-shell { max-width: 780px; }
+      .feature-grid { grid-template-columns: repeat(2,1fr); }
+      .screen-row, .screen-row.reverse { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .screen-row.reverse { grid-template-columns: .85fr 1.15fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .nav { height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; flex-direction: column; align-items: stretch; gap: 16px; background: #0b1218; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { padding: 55px 0 52px; }
+      h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
+      .hero-copy { font-size: .96rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .stat { border-bottom: 1px solid var(--line); padding: 18px 12px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(3), .stat:nth-child(4) { border-bottom: 0; }
+      .stat:first-child { padding-left: 12px; }
+      .stat b { font-size: 1.15rem; }
+      .section { padding: 68px 0; }
+      .section-head { display: block; margin-bottom: 27px; }
+      .section-head p { margin-top: 16px; }
+      .feature-grid, .flow { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .screen-row, .screen-row.reverse { grid-template-columns: 1fr; gap: 25px; margin-top: 42px; }
+      .screen-row.reverse .screen-visual { order: 0; }
+      .phone-visual { max-width: 340px; }
+      .sync-panel { grid-template-columns: 1fr; }
+      .sync-copy { padding: 28px; }
+      .sync-values { border-left: 0; border-top: 1px solid var(--line); padding: 20px; }
+      .download { display: block; padding: 27px; }
+      .download-left { gap: 14px; }
+      .pdf-mark { width: 52px; height: 60px; }
+      .download-action { margin-top: 24px; }
+      .download-action .btn { width: 100%; }
+      .footer-row { display: block; }
+      .footer-links { margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="SLT GEAR ONE home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 12h3l2.1-6 4.2 12 2.2-8 2 4H22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-name">SLT GEAR ONE<small>NETWORK AUDIO</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#system">System</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#technical">Technical</a>
+        <a class="nav-cta" href="#overview">Program overview PDF ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Distributed audio platform</span>
+          <h1>One source.<br><span>More listening</span><br>points.</h1>
+          <p class="hero-copy"><strong>SLT GEAR ONE Network Audio</strong> sends stereo audio from a Windows transmitter to one or more Windows receiver PCs across your local network - with per-device speaker profiles and a browser-based phone monitor.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#system">Explore the system <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-quiet" href="docs/SLT_GEAR_ONE_Program_Overview.pdf" target="_blank" rel="noopener">View program overview <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-notes">
+            <span><i class="dot"></i> Local network operation</span>
+            <span><i class="dot"></i> Windows TX / RX</span>
+            <span><i class="dot"></i> Phone monitor</span>
+          </div>
+        </div>
+        <div class="visual-shell">
+          <div class="window-bar"><i></i><i></i><i></i><span>SLT GEAR ONE / TRANSMITTER</span></div>
+          <img class="hero-shot" src="assets/gear-one-transmitter.png" alt="SLT GEAR ONE transmitter dashboard showing stereo VU meters, live oscilloscope, audio input selection, sync buffer, receiver discovery and phone player QR code">
+          <div class="shot-label"><strong>TRANSMITTER CONTROL</strong><em>EXAMPLE TX SCREEN</em></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-line"></div>
+    <section class="stats-band" aria-label="System specifications">
+      <div class="wrap stats">
+        <div class="stat"><b>48 kHz</b><small>Stereo audio format</small></div>
+        <div class="stat"><b>Opus / RTP</b><small>Windows audio transport</small></div>
+        <div class="stat"><b>20-120 ms</b><small>Shared sync buffer range</small></div>
+        <div class="stat"><b>40-200 Hz</b><small>Speaker crossover range</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="system">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">The platform</span><h2>Three parts. One local audio workflow.</h2></div>
+          <p>Run the transmitter on the source PC, place receivers where you need playback, and connect phones as browser-based monitor players.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H4zM8 20h8M12 16v4M7 9h3l2 3 2-5 2 2h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>TX / Transmitter</h3>
+            <p>Select a Windows stereo capture device, monitor input levels, discover receivers and start or stop a shared transmission.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9v6h4l6 4V5l-6 4H5zM18 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>RX / Receiver</h3>
+            <p>Each Windows receiver joins the LAN, decodes the stream and plays through its computer's Windows default audio output.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M10 5h4M11 18.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <h3>Phone Live Player</h3>
+            <p>Scan the TX QR code to open a mobile browser player on the same Wi-Fi/LAN and listen to the incoming monitor feed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section screens" id="screens">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">See it in operation</span><h2>Control from the desktop. Monitor on the phone.</h2></div>
+          <p>The supplied screenshots show the current transmitter interface and the browser player, including stereo signal visualisation and local speaker settings.</p>
+        </div>
+        <div class="screen-row">
+          <div class="screen-visual">
+            <img src="assets/gear-one-transmitter.png" loading="lazy" alt="Full SLT GEAR ONE TX desktop interface with VU meters, stereo scope, input selector, bitrate, sync buffer, RX discovery, transmission controls and QR player">
+          </div>
+          <div class="screen-text">
+            <span class="eyebrow">Windows TX</span>
+            <h3>See the signal. Choose the destinations.</h3>
+            <p>The TX interface brings the main distribution controls together: input selection, stereo level and scope displays, receiver discovery, bitrate selection and a shared synchronization buffer.</p>
+            <ul class="check-list">
+              <li>Choose a Windows audio capture device.</li>
+              <li>Discover and select one or more Windows RX PCs.</li>
+              <li>Start and stop the shared audio transmission.</li>
+              <li>Open the phone monitor and Individual Audio Manager.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="screen-row reverse">
+          <div class="screen-visual phone-visual">
+            <img src="assets/gear-one-phone-player.webp" loading="lazy" alt="SLT GEAR ONE mobile browser player showing connected state, stereo meters, real-time oscilloscope, speaker type selector and 80 Hz crossover control">
+          </div>
+          <div class="screen-text">
+            <span class="eyebrow">Browser monitor</span>
+            <h3>A listening endpoint in a mobile browser.</h3>
+            <p>Phones connect to the TX-hosted player over the local network. The browser shows the incoming stereo signal and provides local output-profile controls.</p>
+            <ul class="check-list">
+              <li>Connect by scanning the QR code in the TX window.</li>
+              <li>Tap Start Listening to enable mobile audio playback.</li>
+              <li>Choose Full Range, Subwoofer or Top Speakers.</li>
+              <li>Adjust the browser player's crossover and volume.</li>
+            </ul>
+            <div class="notice">The phone player is a monitor output only. It does not return microphone or other phone audio to TX, and phone playback is not part of the synchronized Windows RX clock group.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Control per endpoint</span><h2>Different speaker roles. Separate device settings.</h2></div>
+          <p>Assign a receiver the role it needs without changing the stream sent to the other Windows receivers.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M7 8v8M17 8v8M10 5v14M14 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Full Range</h3><p>Pass the full-band signal to a receiver when it is used as a normal full-range output.</p></article>
+          <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5h3l15 14M3 19h3L21 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Subwoofer / Low-Pass</h3><p>Apply a local low-pass profile for a subwoofer output, with a selectable 40-200 Hz crossover.</p></article>
+          <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 19 18 4M3 5h3M18 19h3M9 19h3M18 9v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Top Speakers / High-Pass</h3><p>Apply the complementary high-pass profile to a receiver used for top speakers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technical">
+      <div class="wrap">
+        <div class="sync-panel">
+          <div class="sync-copy">
+            <span class="eyebrow">Timing and transport</span>
+            <h2>Shared timing for Windows receiver clients.</h2>
+            <p>The TX exposes one shared sync-buffer value for selected Windows RX endpoints. Receiver timing uses RTCP sender reports, NTP timestamps and GStreamer slave jitter-buffer synchronization. Begin at the default 40 ms and tune on the actual network.</p>
+            <p>Wired Ethernet and synchronized Windows clocks are recommended for the TX and RX computers.</p>
+          </div>
+          <div class="sync-values">
+            <div class="sync-value"><b>48 kHz</b><span>Stereo sample rate</span></div>
+            <div class="sync-value"><b>5 ms</b><span>Opus encoder frames</span></div>
+            <div class="sync-value"><b>192 kbps</b><span>Default TX bitrate</span></div>
+            <div class="sync-value"><b>40 ms</b><span>Default sync buffer</span></div>
+          </div>
+        </div>
+        <div class="notice">Synchronization improves coordination, but different audio interfaces, drivers, speaker DSP, amplifiers and physical distances can still create small output offsets. SLT GEAR ONE does not claim sample-accurate alignment. Actual end-to-end latency depends on the complete audio and network path.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Getting started</span><h2>A straightforward TX-to-RX setup.</h2></div>
+          <p>Keep the participating devices on the same trusted private LAN and check the system before connecting the outputs to a live sound system.</p>
+        </div>
+        <div class="flow">
+          <article class="flow-step"><h3>Install and connect</h3><p>Install TX/RX on the Windows PCs, install the required GStreamer runtime, and connect the devices to the same Private LAN.</p></article>
+          <article class="flow-step"><h3>Discover receivers</h3><p>Open RX on destination PCs. From TX, refresh the receiver list, select the required endpoints and set the shared sync buffer.</p></article>
+          <article class="flow-step"><h3>Transmit and monitor</h3><p>Start transmission, confirm audio on RX, and optionally connect phones using the TX QR code for browser monitoring.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="wrap">
+        <div class="download">
+          <div class="download-left">
+            <div class="pdf-mark" aria-hidden="true">PDF</div>
+            <div>
+              <span class="eyebrow">Technical document</span>
+              <h2>Read the SLT GEAR ONE Program Overview.</h2>
+              <p>Download the system description, component overview, audio format, speaker profiles, timing notes, network ports and operating limitations.</p>
+            </div>
+          </div>
+          <div class="download-action"><a class="btn btn-primary" href="docs/SLT_GEAR_ONE_Program_Overview.pdf" download>Download overview PDF <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 12px">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Good to know</span><h2>Operational notes.</h2></div></div>
+        <div class="faq">
+          <details><summary>Does the system use cloud streaming?</summary><p>No. The system is designed for operation across a trusted local network. It is not intended to be exposed directly to the public internet.</p></details>
+          <details><summary>Can every receiver use a different speaker profile?</summary><p>Yes. Each Windows RX applies its selected profile locally, so one receiver can be set for subwoofer duty while another remains Full Range or uses Top Speakers high-pass.</p></details>
+          <details><summary>Does the phone player send audio back to the transmitter?</summary><p>No. The phone page is a monitor-only player. It receives the TX audio feed and does not send phone microphone audio back into the TX computer.</p></details>
+          <details><summary>Are phone players synchronized with Windows RX computers?</summary><p>No. The phone player uses browser and handset buffering and is not part of the synchronized Windows RX clock group.</p></details>
+          <details><summary>What is required on a Windows PC?</summary><p>The packaged TX and RX applications require a compatible GStreamer 1.0 MSVC x86_64 installation and the required plugin set. The devices also need to be reachable over the same Private LAN, with the relevant local firewall ports allowed.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong>SLT SOUND</strong> <span> / SLT GEAR ONE NETWORK AUDIO</span><div>Windows TX / RX • Phone Live Player</div></div>
+      <div class="footer-links"><a href="#top">Back to top ↑</a><a href="docs/SLT_GEAR_ONE_Program_Overview.pdf" target="_blank" rel="noopener">Program PDF ↗</a></div>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#nav-links');
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
